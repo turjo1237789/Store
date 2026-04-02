@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>T4S1N SHOP - Premium Digital Atelier</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4c49c9",
+                        "primary-container": "#9695ff",
+                        "secondary": "#6149b2",
+                        "background": "#f5f6f7",
+                        "surface": "#ffffff",
+                        "on-background": "#2c2f30",
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); }
+        section { display: none; } /* Sob section prothome hide thakbe */
+        section.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body">
+
+    <header class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-sm flex justify-between items-center px-6 h-16">
+        <div class="flex items-center gap-4">
+            <button onclick="showSection('home')" class="font-headline text-xl font-bold tracking-tighter text-slate-900">T4S1N SHOP</button>
+        </div>
+        <div class="hidden md:flex gap-8 items-center uppercase text-xs font-bold tracking-widest text-slate-500">
+            <button onclick="showSection('home')" class="hover:text-primary">Atelier</button>
+            <button onclick="showSection('product')" class="hover:text-primary">Featured</button>
+            <button onclick="showSection('cart')" class="hover:text-primary">Bag</button>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="showSection('cart')" class="relative p-2">
+                <span class="material-symbols-outlined text-primary">shopping_bag</span>
+                <span class="absolute top-0 right-0 bg-primary text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">3</span>
+            </button>
+            <button onclick="showSection('profile')" class="p-2">
+                <span class="material-symbols-outlined text-slate-500">person</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="pt-16 min-h-screen">
+        
+        <section id="home" class="active">
+            <div class="relative h-[70vh] flex items-center px-6 md:px-16 bg-slate-200 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover opacity-80">
+                <div class="relative z-10 max-w-2xl">
+                    <h2 class="font-headline text-5xl md:text-7xl font-extrabold text-on-background tracking-tighter mb-6">The New Digital <span class="text-primary">Atelier</span></h2>
+                    <button onclick="showSection('product')" class="px-8 py-4 bg-primary text-white rounded-xl font-bold shadow-lg hover:scale-105 transition-transform">Explore Collection</button>
+                </div>
+            </div>
+            
+            <div class="p-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                    <h3 class="font-headline text-xl font-bold mb-2">Outerwear</h3>
+                    <p class="text-sm text-slate-500 mb-4">Sculpted for the modern observer.</p>
+                    <button onclick="showSection('product')" class="text-primary font-bold flex items-center gap-2">View More <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                    <h3 class="font-headline text-xl font-bold mb-2">Accessories</h3>
+                    <p class="text-sm text-slate-500 mb-4">Refined essentials for daily life.</p>
+                    <button class="text-primary font-bold flex items-center gap-2">View More <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                    <h3 class="font-headline text-xl font-bold mb-2">Archive</h3>
+                    <p class="text-sm text-slate-500 mb-4">Past designs, future inspiration.</p>
+                    <button class="text-primary font-bold flex items-center gap-2">View More <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="product">
+            <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="rounded-3xl overflow-hidden bg-white shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-8">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase text-primary tracking-widest">Premium Selection</span>
+                        <h1 class="font-headline text-5xl font-extrabold mt-2">Aether Chrono</h1>
+                        <p class="text-3xl font-light mt-4">$2,450</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold mb-4">Technical Specs</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div><p class="text-slate-400 text-[10px] uppercase font-bold">Movement</p><p>Caliber 321 Automatic</p></div>
+                            <div><p class="text-slate-400 text-[10px] uppercase font-bold">Reserve</p><p>72 Hours</p></div>
+                        </div>
+                    </div>
+                    <button onclick="addToCart()" class="w-full bg-primary text-white py-5 rounded-xl font-bold shadow-xl hover:scale-105 active:scale-95 transition-all">ADD TO CART</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart">
+            <div class="max-w-4xl mx-auto px-6 py-12">
+                <h2 class="font-headline text-4xl font-extrabold mb-8">Review Bag</h2>
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100">
+                    <div class="flex justify-between items-center pb-6 border-b">
+                        <div class="flex gap-4">
+                            <div class="w-20 h-24 bg-slate-100 rounded-lg overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Wool Blazer</h4>
+                                <p class="text-sm text-slate-500">Midnight Navy • M</p>
+                            </div>
+                        </div>
+                        <p class="font-bold">$420.00</p>
+                    </div>
+                    <div class="mt-8 flex justify-between items-end">
+                        <div>
+                            <p class="text-sm text-slate-500">Total Amount</p>
+                            <p class="text-3xl font-extrabold text-primary">$420.00</p>
+                        </div>
+                        <button onclick="alert('Proceeding to Payment...')" class="bg-primary text-white px-10 py-4 rounded-xl font-bold shadow-lg">CHECKOUT NOW</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile">
+            <div class="max-w-2xl mx-auto px-6 py-12 text-center">
+                <div class="w-32 h-32 mx-auto rounded-full p-1 bg-gradient-to-tr from-primary to-primary-container shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80" class="w-full h-full object-cover rounded-full">
+                </div>
+                <h2 class="font-headline text-3xl font-extrabold mt-6">Alex Sterling</h2>
+                <p class="text-primary font-bold text-xs uppercase tracking-widest mt-2">Premium Member</p>
+                
+                <div class="mt-12 grid grid-cols-2 gap-4">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <p class="text-2xl font-bold">24</p>
+                        <p class="text-[10px] uppercase font-bold text-slate-400">Orders</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <p class="text-2xl font-bold">158</p>
+                        <p class="text-[10px] uppercase font-bold text-slate-400">Wishlist</p>
+                    </div>
+                </div>
+                <button class="w-full mt-8 py-4 bg-slate-100 text-red-500 font-bold rounded-xl hover:bg-red-50 transition-colors">SIGN OUT</button>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="md:hidden fixed bottom-0 w-full bg-white/70 backdrop-blur-xl py-4 flex justify-around border-t z-50">
+        <button onclick="showSection('home')" class="flex flex-col items-center gap-1">
+            <span class="material-symbols-outlined text-slate-400">home</span>
+            <span class="text-[10px] uppercase font-bold text-slate-400">Home</span>
+        </button>
+        <button onclick="showSection('cart')" class="flex flex-col items-center gap-1">
+            <span class="material-symbols-outlined text-slate-400">shopping_bag</span>
+            <span class="text-[10px] uppercase font-bold text-slate-400">Cart</span>
+        </button>
+        <button onclick="showSection('profile')" class="flex flex-col items-center gap-1">
+            <span class="material-symbols-outlined text-slate-400">person</span>
+            <span class="text-[10px] uppercase font-bold text-slate-400">Account</span>
+        </button>
+    </nav>
+
+    <script>
+        // PAGE NAVIGATION LOGIC
+        function showSection(id) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            // Show requested section
+            const target = document.getElementById(id);
+            if(target) {
+                target.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // CART LOGIC
+        function addToCart() {
+            alert("Added to your bag! Redirecting to Cart...");
+            showSection('cart');
+        }
+    </script>
+</body>
+</html>
